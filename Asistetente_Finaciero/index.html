@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente Financiero - Equipo BeeChis</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- ONNX Runtime Web para ejecutar best.onnx en el navegador -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Encabezado superior -->
+        <header class="top-header">
+            <div class="title-box">
+                <h1>Asistente financiero</h1>
+            </div>
+            <p id="status-text" class="status-text">Cargando modelo, por favor espere...</p>
+        </header>
+
+        <!-- Área principal (Panel izquierdo, Cámara central, Panel derecho) -->
+        <main class="main-grid">
+            
+            <!-- Recuadro 1: Equipo e integrantes -->
+            <aside class="side-panel">
+                <div class="panel-bg"></div>
+                <div class="panel-content texto-contorno">
+                    <h2>Equipo BeeChis</h2>
+                    <h3>Integrantes:</h3>
+                    <ul>
+                        <li>Brandon Daniel Arriaga Medina</li>
+                        <li>Eliam Abisay García Sandoval</li>
+                        <li>Rafael Cruz Baca</li>                        
+                        <li>Valentina Arroyo Blancas</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Recuadro Central: Cámara y controles inferiores -->
+            <section class="center-column">
+                <div class="camera-box">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="canvas"></canvas>
+                    <div id="camera-placeholder" class="camera-placeholder">
+                        Cámara en espera
+                    </div>
+                </div>
+
+                <!-- Recuadro de Detección Actual -->
+                <div class="detection-box">
+                    <span class="detection-label">Detección Actual</span>
+                    <p id="detection-result" class="detection-value">Esperando inicio</p>
+                </div>
+
+                <!-- Botón Principal -->
+                <button id="toggle-btn" class="action-btn btn-start" disabled>
+                    Cargando IA...
+                </button>
+            </section>
+
+            <!-- Recuadro 2: Resumen del proyecto -->
+            <aside class="side-panel">
+                <div class="panel-bg"></div>
+                <div class="panel-content texto-contorno">
+                    <h2>Sobre el Proyecto</h2>
+                    <p>
+                        Sistema inteligente de visión artificial diseñado para brindar autonomía y seguridad a personas con discapacidad visual.
+                    </p>
+                    <p>
+                        Mediante la cámara en tiempo real, identifica billetes y monedas de curso legal en México, anunciando su denominación mediante retroalimentación auditiva clara.
+                    </p>
+                </div>
+            </aside>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
